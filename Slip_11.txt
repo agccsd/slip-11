@@ -1,0 +1,129 @@
+SLIP 11
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+======================================================================
+
+File Name:
+App.jsx
+
+
+Program:
+import React, { useState } from "react";
+
+function App() {
+  const [str, setStr] = useState("");
+  const [result, setResult] = useState("");
+
+  function uppercase() {
+    setResult(str.toUpperCase());
+  }
+
+  function lowercase() {
+    setResult(str.toLowerCase());
+  }
+
+  function length() {
+    setResult("Length = " + str.length);
+  }
+
+  function reverse() {
+    setResult(str.split("").reverse().join(""));
+  }
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>String Operations</h2>
+      <input
+        type="text"
+        placeholder="Enter String"
+        value={str}
+        onChange={(e) => setStr(e.target.value)}
+      />
+      <br /><br />
+      <button onClick={uppercase}>Uppercase</button>{" "}
+      <button onClick={lowercase}>Lowercase</button>{" "}
+      <button onClick={length}>Length</button>{" "}
+      <button onClick={reverse}>Reverse</button>
+      <h3>Result: {result}</h3>
+    </div>
+  );
+}
+
+export default App;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder and install dependencies: cd my-app && npm install
+3. Replace the contents of src/App.jsx with the code above.
+4. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+================================================================================
+
+Required Libraries:
+pip install pandas matplotlib scikit-learn
+
+Required Dataset:
+- Status: External CSV file required (not included in the PDF).
+- Filename: employees.csv
+- Placement: Place employees.csv in the same directory as the Python script.
+- Expected Columns: Employee, Salary
+
+
+Program:
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+
+# Load dataset (ensure employees.csv is in the same folder)
+data = pd.read_csv("employees.csv")
+
+# Preprocess: drop rows with missing/null values
+data = data.dropna()
+
+# Select Salary feature and standardize it
+X = data[["Salary"]]
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 1. Elbow Method to find optimal k
+wcss = []
+max_k = min(6, len(data))
+for k in range(1, max_k):
+    model = KMeans(n_clusters=k, random_state=42, n_init=10)
+    model.fit(X_scaled)
+    wcss.append(model.inertia_)
+
+plt.figure(figsize=(7, 4))
+plt.plot(range(1, max_k), wcss, marker="o")
+plt.xlabel("Number of Clusters (k)")
+plt.ylabel("WCSS")
+plt.title("Elbow Method")
+plt.show()
+
+# 2. Fit K-Means with k=3 income groups and compute Silhouette Score
+model = KMeans(n_clusters=3, random_state=42, n_init=10)
+data["Cluster"] = model.fit_predict(X_scaled)
+
+score = silhouette_score(X_scaled, data["Cluster"])
+print("Silhouette Score:", score)
+
+print("\nEmployee Income Groups:")
+print(data[["Employee", "Salary", "Cluster"]])
+
+# Visualize clusters
+plt.figure(figsize=(7, 4))
+plt.scatter(data["Salary"], data["Cluster"], c=data["Cluster"], cmap="viridis")
+plt.xlabel("Salary")
+plt.ylabel("Cluster")
+plt.title("Employee Income Groups")
+plt.show()
+
+How to Run:
+1. Ensure employees.csv is placed in the same directory as your script.
+2. Save the code as slip11_q2.py
+3. Install libraries: pip install pandas matplotlib scikit-learn
+4. Run the script: python slip11_q2.py
